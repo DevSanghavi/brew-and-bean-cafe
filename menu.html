@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- ============================================================================
      FILE   : menu.html  (MENU + ORDER CART PAGE)
      UNITS  : Markup = Unit 1 (semantic tags, forms, tables, Bootstrap grid /
@@ -14,56 +14,95 @@
        4. "Place order" turns the cart into a JSON order and shows it in a pop-up.
      ============================================================================ -->
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Menu &amp; Order | Brew &amp; Bean Café</title>
-  <meta name="description" content="Browse the Brew & Bean menu: coffee, tea, bakery and snacks. Add items to your order.">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Unit 2 (2.4): external scripts with "defer" - they run in this order -->
-  <script src="JS/jquery.js" defer></script>
-  <script src="JS/bootstrap.bundle.min.js" defer></script>
-  <script src="JS/data.js" defer></script>
-  <script src="JS/app.js" defer></script>
-  <script src="JS/jq.js" defer></script>
-</head>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Menu &amp; Order | Brew &amp; Bean Café</title>
+        <meta
+            name="description"
+            content="Browse the Brew & Bean menu: coffee, tea, bakery and snacks. Add items to your order."
+        />
+        <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- Unit 2 (2.4): external scripts with "defer" - they run in this order -->
+        <script src="JS/jquery.js" defer></script>
+        <script src="JS/bootstrap.bundle.min.js" defer></script>
+        <script src="JS/data.js" defer></script>
+        <script src="JS/app.js" defer></script>
+        <script src="JS/jq.js" defer></script>
+    </head>
 
-<body data-page="menu">
+    <body data-page="menu">
+        <!-- UNIT 1 : header + nav (same on every page) -->
+        <header>
+            <nav
+                class="navbar navbar-expand-lg fixed-top brew-navbar"
+                id="mainNav"
+                aria-label="Main navigation"
+            >
+                <div class="container">
+                    <a
+                        class="navbar-brand d-flex align-items-center gap-2"
+                        href="index.html"
+                    >
+                        <img
+                            src="images/logo.svg"
+                            alt="Brew and Bean logo"
+                            width="36"
+                            height="36"
+                        />
+                        Brew &amp; Bean
+                    </a>
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navMenu"
+                        aria-controls="navMenu"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navMenu">
+                        <ul class="navbar-nav ms-auto align-items-lg-center">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html">Menu</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="contact.html"
+                                    >Reserve &amp; Contact</a
+                                >
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="menu.html?cart=open"
+                                    >Cart
+                                    <span class="cart-badge" id="cartBadge"
+                                        >0</span
+                                    ></a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
 
-  <!-- UNIT 1 : header + nav (same on every page) -->
-  <header>
-    <nav class="navbar navbar-expand-lg fixed-top brew-navbar" id="mainNav" aria-label="Main navigation">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-          <img src="images/logo.svg" alt="Brew and Bean logo" width="36" height="36"> Brew &amp; Bean
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
-                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-          <ul class="navbar-nav ms-auto align-items-lg-center">
-            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Reserve &amp; Contact</a></li>
-            <li class="nav-item"><a class="nav-link" href="menu.html?cart=open">Cart <span class="cart-badge" id="cartBadge">0</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
+        <main class="container py-4">
+            <!-- Page title -->
+            <section class="text-center py-3" aria-labelledby="menuTitle">
+                <h1 id="menuTitle">Our Menu</h1>
+                <p class="lead mb-0">
+                    Pick your favourites and add them to your order.
+                    <mark>Click a card</mark> for more details.
+                </p>
+            </section>
 
-  <main class="container py-4">
-
-    <!-- Page title -->
-    <section class="text-center py-3" aria-labelledby="menuTitle">
-      <h1 id="menuTitle">Our Menu</h1>
-      <p class="lead mb-0">Pick your favourites and add them to your order. <mark>Click a card</mark> for more details.</p>
-    </section>
-
-    <!-- ======================================================================
+            <!-- ======================================================================
          UNIT 1 (1.8.5) : BOOTSTRAP INLINE FORM  (row + row-cols-lg-auto)
          UNIT 1 (1.6)   : form attributes: action, method="get", target, autocomplete
                           input types: search, checkbox, submit, reset
@@ -71,170 +110,439 @@
          UNIT 2/3       : the "Sort by" <select> is handled in app.js (array sort,
                           then the cards are re-created).
          ====================================================================== -->
-    <section class="form-panel mb-3" id="menuTools" aria-label="Search and filter the menu">
-      <form id="menuSearchForm" action="menu.html" method="get" target="_self" autocomplete="off" role="search"
-            class="row row-cols-lg-auto g-2 align-items-center">
-        <div class="col-12">
-          <label class="visually-hidden" for="menuSearch">Search the menu</label>
-          <input type="search" class="form-control" id="menuSearch" name="q" placeholder="Search: latte, sweet, spicy... (press /)">
-        </div>
-        <div class="col-12">
-          <label class="visually-hidden" for="sortSelect">Sort by</label>
-          <select class="form-select" id="sortSelect" name="sort">
-            <option value="default">Sort: Recommended</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="name">Name: A to Z</option>
-          </select>
-        </div>
-        <div class="col-12">
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="vegOnly" name="veg" value="yes">
-            <label class="form-check-label" for="vegOnly">Veg only</label>
-          </div>
-        </div>
-        <div class="col-12 d-flex gap-2">
-          <input type="submit" class="btn btn-brew" value="Search">
-          <input type="reset" class="btn btn-brew-outline" value="Reset">
-        </div>
-      </form>
+            <section
+                class="form-panel mb-3"
+                id="menuTools"
+                aria-label="Search and filter the menu"
+            >
+                <form
+                    id="menuSearchForm"
+                    action="menu.html"
+                    method="get"
+                    target="_self"
+                    autocomplete="off"
+                    role="search"
+                    class="row row-cols-lg-auto g-2 align-items-center"
+                >
+                    <div class="col-12">
+                        <label class="visually-hidden" for="menuSearch"
+                            >Search the menu</label
+                        >
+                        <input
+                            type="search"
+                            class="form-control"
+                            id="menuSearch"
+                            name="q"
+                            placeholder="Search: latte, sweet, spicy... (press /)"
+                        />
+                    </div>
+                    <div class="col-12">
+                        <label class="visually-hidden" for="sortSelect"
+                            >Sort by</label
+                        >
+                        <select class="form-select" id="sortSelect" name="sort">
+                            <option value="default">Sort: Recommended</option>
+                            <option value="price-asc">
+                                Price: Low to High
+                            </option>
+                            <option value="price-desc">
+                                Price: High to Low
+                            </option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="vegOnly"
+                                name="veg"
+                                value="yes"
+                            />
+                            <label class="form-check-label" for="vegOnly"
+                                >Veg only</label
+                            >
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <input
+                            type="submit"
+                            class="btn btn-brew"
+                            value="Search"
+                        />
+                        <input
+                            type="reset"
+                            class="btn btn-brew-outline"
+                            value="Reset"
+                        />
+                    </div>
+                </form>
 
-      <!-- Category buttons are created by app.js (from JSON "categories"). jq.js handles clicks. -->
-      <div class="mt-3" id="categoryChips" role="group" aria-label="Filter by category"></div>
-    </section>
+                <!-- Category buttons are created by app.js (from JSON "categories"). jq.js handles clicks. -->
+                <div
+                    class="mt-3"
+                    id="categoryChips"
+                    role="group"
+                    aria-label="Filter by category"
+                ></div>
+            </section>
 
-    <div class="row g-4">
-
-      <!-- ====================================================================
+            <div class="row g-4">
+                <!-- ====================================================================
            UNIT 1 : GRID 9 + 3.  Menu grid first on large screens (order-lg-1);
            the order summary <aside> comes second (order-lg-2).
            #resultCount and #noResults are updated by jq.js (text(), toggle()).
            ==================================================================== -->
-      <section class="col-lg-9 order-lg-1" aria-labelledby="itemsTitle">
-        <h2 class="h4" id="itemsTitle">All Items</h2>
-        <p class="text-muted" id="resultCount" aria-live="polite">Loading menu...</p>
-        <div id="menuGrid" class="row g-4"><!-- cards are created by app.js -> buildMenuCard() --></div>
-        <p id="noResults" class="alert alert-warning mt-3" style="display:none">
-          No items match your search. Try another word or press <strong>Reset</strong>.
-        </p>
-      </section>
+                <section
+                    class="col-lg-9 order-lg-1"
+                    aria-labelledby="itemsTitle"
+                >
+                    <h2 class="h4" id="itemsTitle">All Items</h2>
+                    <p class="text-muted" id="resultCount" aria-live="polite">
+                        Loading menu...
+                    </p>
+                    <div id="menuGrid" class="row g-4">
+                        <!-- cards are created by app.js -> buildMenuCard() -->
+                    </div>
+                    <p
+                        id="noResults"
+                        class="alert alert-warning mt-3"
+                        style="display: none"
+                    >
+                        No items match your search. Try another word or press
+                        <strong>Reset</strong>.
+                    </p>
+                </section>
 
-      <!-- UNIT 1 : <aside>. Mini order summary + recent additions.
+                <!-- UNIT 1 : <aside>. Mini order summary + recent additions.
            Filled by app.js -> renderCart() -->
-      <aside class="col-lg-3 order-lg-2" aria-label="Your order summary">
-        <div class="soft-card order-aside">
-          <h2 class="h5">Your Order</h2>
-          <p class="mb-1">Items: <strong id="miniCount">0</strong></p>
-          <p class="mb-2">Total: <strong id="miniTotal">₹0</strong></p>
-          <p class="small text-muted mb-3" id="recentList">Nothing added yet.</p>
-          <button type="button" class="btn btn-brew w-100 mb-2" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel">View cart &amp; checkout</button>
-          <!-- Unit 3 (handler style 2 = DOM property): app.js sets printBtn.onclick = ... -->
-          <button type="button" class="btn btn-brew-outline btn-sm w-100" id="printBtn">Print menu</button>
-        </div>
-      </aside>
-    </div>
-  </main>
+                <aside
+                    class="col-lg-3 order-lg-2"
+                    aria-label="Your order summary"
+                >
+                    <div class="soft-card order-aside">
+                        <h2 class="h5">Your Order</h2>
+                        <p class="mb-1">
+                            Items: <strong id="miniCount">0</strong>
+                        </p>
+                        <p class="mb-2">
+                            Total: <strong id="miniTotal">₹0</strong>
+                        </p>
+                        <p class="small text-muted mb-3" id="recentList">
+                            Nothing added yet.
+                        </p>
+                        <button
+                            type="button"
+                            class="btn btn-brew w-100 mb-2"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#cartPanel"
+                            aria-controls="cartPanel"
+                        >
+                            View cart &amp; checkout
+                        </button>
+                        <!-- Unit 3 (handler style 2 = DOM property): app.js sets printBtn.onclick = ... -->
+                        <button
+                            type="button"
+                            class="btn btn-brew-outline btn-sm w-100"
+                            id="printBtn"
+                        >
+                            Print menu
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </main>
 
-  <!-- ==========================================================================
+        <!-- ==========================================================================
        UNIT 1 : BOOTSTRAP OFFCANVAS = slide-in cart panel (opens from the right).
        UNIT 1 (1.4) : TABLE with <caption>, <thead>, <tbody>, <tfoot>
        UNIT 3 : app.js -> renderCart() creates the <tr> rows inside #cartBody.
                 +, - and remove buttons use EVENT DELEGATION (one listener on #cartBody).
        Coupon codes (BREW10 / BEAN20) are defined in the JSON in data.js.
        ========================================================================== -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" aria-labelledby="cartTitle">
-    <div class="offcanvas-header">
-      <h2 class="offcanvas-title h4" id="cartTitle">Your Order</h2>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
-    </div>
-    <div class="offcanvas-body">
-      <p id="cartEmpty" class="text-muted">Your cart is empty. Add something tasty from the menu!</p>
+        <div
+            class="offcanvas offcanvas-end"
+            tabindex="-1"
+            id="cartPanel"
+            aria-labelledby="cartTitle"
+        >
+            <div class="offcanvas-header">
+                <h2 class="offcanvas-title h4" id="cartTitle">Your Order</h2>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close cart"
+                ></button>
+            </div>
+            <div class="offcanvas-body">
+                <p id="cartEmpty" class="text-muted">
+                    Your cart is empty. Add something tasty from the menu!
+                </p>
 
-      <div id="cartContent" style="display:none">
-        <div class="table-responsive">
-          <table class="table table-sm align-middle brew-table" id="cartTable">
-            <caption>Items in your order</caption>
-            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col" class="text-end">Price</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
-            <tbody id="cartBody"><!-- rows created by app.js --></tbody>
-            <tfoot>
-              <tr><td colspan="2">Subtotal</td><td class="text-end" colspan="2" id="cartSubtotal">₹0</td></tr>
-              <tr><td colspan="2">Discount</td><td class="text-end" colspan="2" id="cartDiscount">- ₹0</td></tr>
-              <tr><td colspan="2">GST</td><td class="text-end" colspan="2" id="cartGst">₹0</td></tr>
-              <tr><th colspan="2" scope="row">Total</th><td class="text-end fw-bold" colspan="2" id="cartTotal">₹0</td></tr>
-            </tfoot>
-          </table>
+                <div id="cartContent" style="display: none">
+                    <div class="table-responsive">
+                        <table
+                            class="table table-sm align-middle brew-table"
+                            id="cartTable"
+                        >
+                            <caption>
+                                Items in your order
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Item</th>
+                                    <th scope="col">Qty</th>
+                                    <th scope="col" class="text-end">Price</th>
+                                    <th scope="col">
+                                        <span class="visually-hidden"
+                                            >Remove</span
+                                        >
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartBody">
+                                <!-- rows created by app.js -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2">Subtotal</td>
+                                    <td
+                                        class="text-end"
+                                        colspan="2"
+                                        id="cartSubtotal"
+                                    >
+                                        ₹0
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">Discount</td>
+                                    <td
+                                        class="text-end"
+                                        colspan="2"
+                                        id="cartDiscount"
+                                    >
+                                        - ₹0
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2">GST</td>
+                                    <td
+                                        class="text-end"
+                                        colspan="2"
+                                        id="cartGst"
+                                    >
+                                        ₹0
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th colspan="2" scope="row">Total</th>
+                                    <td
+                                        class="text-end fw-bold"
+                                        colspan="2"
+                                        id="cartTotal"
+                                    >
+                                        ₹0
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Coupon form: app.js validates the code with a regular expression (Unit 2 RegExp) -->
+                    <form
+                        id="couponForm"
+                        class="row g-2 mb-1"
+                        action="#"
+                        method="post"
+                        autocomplete="off"
+                    >
+                        <div class="col-8">
+                            <label class="visually-hidden" for="couponInput"
+                                >Coupon code</label
+                            >
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="couponInput"
+                                name="coupon"
+                                placeholder="Coupon (try BREW10)"
+                                maxlength="10"
+                            />
+                        </div>
+                        <div class="col-4">
+                            <input
+                                type="submit"
+                                class="btn btn-brew-outline w-100"
+                                value="Apply"
+                            />
+                        </div>
+                    </form>
+                    <p id="couponMsg" class="small" aria-live="polite"></p>
+
+                    <div class="d-flex gap-2">
+                        <input
+                            type="button"
+                            class="btn btn-brew-outline"
+                            id="clearCartBtn"
+                            value="Clear cart"
+                        />
+                        <button
+                            type="button"
+                            class="btn btn-brew flex-grow-1"
+                            id="placeOrderBtn"
+                        >
+                            Place order
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Coupon form: app.js validates the code with a regular expression (Unit 2 RegExp) -->
-        <form id="couponForm" class="row g-2 mb-1" action="#" method="post" autocomplete="off">
-          <div class="col-8">
-            <label class="visually-hidden" for="couponInput">Coupon code</label>
-            <input type="text" class="form-control" id="couponInput" name="coupon" placeholder="Coupon (try BREW10)" maxlength="10">
-          </div>
-          <div class="col-4"><input type="submit" class="btn btn-brew-outline w-100" value="Apply"></div>
-        </form>
-        <p id="couponMsg" class="small" aria-live="polite"></p>
-
-        <div class="d-flex gap-2">
-          <input type="button" class="btn btn-brew-outline" id="clearCartBtn" value="Clear cart">
-          <button type="button" class="btn btn-brew flex-grow-1" id="placeOrderBtn">Place order</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
+        <!-- ==========================================================================
        UNIT 1 : BOOTSTRAP MODAL = order receipt pop-up.
        UNIT 5 : the <pre id="receiptJson"> shows the order as JSON TEXT made with
                 JSON.stringify(order, null, 2). The table above it is built by
                 JSON.parse()-ing that same text again (app.js -> showReceipt()).
        ========================================================================== -->
-  <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title h4" id="receiptTitle">Order placed! 🎉</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div
+            class="modal fade"
+            id="receiptModal"
+            tabindex="-1"
+            aria-labelledby="receiptTitle"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title h4" id="receiptTitle">
+                            Order placed! 🎉
+                        </h2>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body">
+                        <p id="receiptSummary"></p>
+                        <div class="table-responsive">
+                            <table class="table table-sm brew-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Qty</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="receiptBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="small text-muted mb-1">
+                            Your order as JSON (this is what a real website
+                            would send to its server):
+                        </p>
+                        <pre
+                            id="receiptJson"
+                            class="bg-dark text-light p-3 rounded small"
+                            style="max-height: 220px; overflow: auto"
+                        ></pre>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-brew"
+                            data-bs-dismiss="modal"
+                        >
+                            Done
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="modal-body">
-          <p id="receiptSummary"></p>
-          <div class="table-responsive"><table class="table table-sm brew-table"><thead><tr><th>Item</th><th>Qty</th><th class="text-end">Amount</th></tr></thead><tbody id="receiptBody"></tbody></table></div>
-          <p class="small text-muted mb-1">Your order as JSON (this is what a real website would send to its server):</p>
-          <pre id="receiptJson" class="bg-dark text-light p-3 rounded small" style="max-height:220px; overflow:auto"></pre>
-        </div>
-        <div class="modal-footer"><button type="button" class="btn btn-brew" data-bs-dismiss="modal">Done</button></div>
-      </div>
-    </div>
-  </div>
 
-  <!-- UNIT 1 : footer (same on every page) -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-3">
-          <h3>Brew &amp; Bean</h3>
-          <address class="mb-0">12, Koregaon Park Road<br>Pune, Maharashtra 411001<br><a href="tel:+919876543210">+91 98765 43210</a></address>
-        </div>
-        <div class="col-md-6">
-          <h3>Get weekly offers</h3>
-          <form id="newsletterForm" class="row row-cols-sm-auto g-2 align-items-start" action="#" method="post" novalidate>
-            <div class="col-12"><label class="visually-hidden" for="newsEmail">Email address</label><input type="email" class="form-control" id="newsEmail" name="email" placeholder="you@example.com" required></div>
-            <div class="col-12"><button type="submit" class="btn btn-brew">Subscribe</button></div>
-          </form>
-          <p id="newsMsg" class="mt-2 mb-0" style="display:none" aria-live="polite"></p>
-          <p class="mt-3 mb-0"><a href="index.html">Home</a> · <a href="contact.html">Reserve a table</a></p>
-        </div>
-        <div class="col-md-3">
-          <h3>Follow us</h3>
-          <p class="mb-1">@brewandbean.pune</p>
-          <button type="button" class="btn btn-sm btn-outline-light" id="debugBtn">Show layout outlines</button>
-        </div>
-      </div>
-      <hr class="border-secondary mt-4">
-      <p class="footer-small mb-0 text-center">&copy; <span id="year">2026</span> Brew &amp; Bean Café - a college project (static website) · Clicks on this page: <strong id="clickCount">0</strong> · Screen size: <strong id="screenSize">-</strong></p>
-    </div>
-  </footer>
+        <!-- UNIT 1 : footer (same on every page) -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <h3>Brew &amp; Bean</h3>
+                        <address class="mb-0">
+                            12, Koregaon Park Road<br />Pune, Maharashtra
+                            411001<br /><a href="tel:+919876543210"
+                                >+91 98765 43210</a
+                            >
+                        </address>
+                    </div>
+                    <div class="col-md-6">
+                        <h3>Get weekly offers</h3>
+                        <form
+                            id="newsletterForm"
+                            class="row row-cols-sm-auto g-2 align-items-start"
+                            action="#"
+                            method="post"
+                            novalidate
+                        >
+                            <div class="col-12">
+                                <label class="visually-hidden" for="newsEmail"
+                                    >Email address</label
+                                ><input
+                                    type="email"
+                                    class="form-control"
+                                    id="newsEmail"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    required
+                                />
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-brew">
+                                    Subscribe
+                                </button>
+                            </div>
+                        </form>
+                        <p
+                            id="newsMsg"
+                            class="mt-2 mb-0"
+                            style="display: none"
+                            aria-live="polite"
+                        ></p>
+                        <p class="mt-3 mb-0">
+                            <a href="index.html">Home</a> ·
+                            <a href="contact.html">Reserve a table</a>
+                        </p>
+                    </div>
+                    <div class="col-md-3">
+                        <h3>Follow us</h3>
+                        <p class="mb-1">@brewandbean.pune</p>
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-outline-light"
+                            id="debugBtn"
+                        >
+                            Show layout outlines
+                        </button>
+                    </div>
+                </div>
+                <hr class="border-secondary mt-4" />
+                <p class="footer-small mb-0 text-center">
+                    &copy; <span id="year">2026</span> Brew &amp; Bean Café - a
+                    college project (static website) · Clicks on this page:
+                    <strong id="clickCount">0</strong> · Screen size:
+                    <strong id="screenSize">-</strong>
+                </p>
+            </div>
+        </footer>
 
-  <button type="button" class="btn btn-brew" id="backToTop" aria-label="Back to top">↑</button>
-</body>
+        <button
+            type="button"
+            class="btn btn-brew"
+            id="backToTop"
+            aria-label="Back to top"
+        >
+            ↑
+        </button>
+    </body>
 </html>

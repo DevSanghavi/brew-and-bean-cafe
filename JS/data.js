@@ -83,20 +83,28 @@ const CAFE_JSON_TEXT = `{
 /* ---- 5.1 / 5.2  JSON.parse(): TEXT -> JavaScript OBJECT.
         5.2 "How to check your JSON": wrap JSON.parse in try / catch.        */
 function parseCafeData(jsonText) {
-  try {
-    return JSON.parse(jsonText);
-  } catch (error) {
-    // Invalid JSON ends up here. We show an error and return a safe empty object
-    // so the rest of the website does not crash.
-    console.error("Invalid JSON in data.js:", error.message);
-    document.addEventListener("DOMContentLoaded", function () {
-      const banner = document.createElement("div");
-      banner.className = "alert alert-danger m-0 text-center rounded-0";
-      banner.textContent = "Menu data could not be loaded (invalid JSON): " + error.message;
-      document.body.prepend(banner);
-    });
-    return { cafe: { hours: [], address: {} }, categories: [], menu: [], coupons: {}, taxPercent: 0 };
-  }
+    try {
+        return JSON.parse(jsonText);
+    } catch (error) {
+        // Invalid JSON ends up here. We show an error and return a safe empty object
+        // so the rest of the website does not crash.
+        console.error("Invalid JSON in data.js:", error.message);
+        document.addEventListener("DOMContentLoaded", function () {
+            const banner = document.createElement("div");
+            banner.className = "alert alert-danger m-0 text-center rounded-0";
+            banner.textContent =
+                "Menu data could not be loaded (invalid JSON): " +
+                error.message;
+            document.body.prepend(banner);
+        });
+        return {
+            cafe: { hours: [], address: {} },
+            categories: [],
+            menu: [],
+            coupons: {},
+            taxPercent: 0,
+        };
+    }
 }
 
 /* One global object that app.js and jq.js read from.
