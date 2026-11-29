@@ -13,7 +13,7 @@ A college project: a **static, 3-page café website** for a café in Pune, built
 ### Step 1: Add jQuery (important)
 
 Put the real jQuery file at `JS/jquery.js` (replace the placeholder file).
-Download it from [jquery.com](https://jquery.com). Version 3.7.1 is recommended. Version 4.x also works.
+Download it from [jquery.com](https://jquery.com). Version 4.0.0 is recommended. Version 4.x also works.
 
 ### Step 2: Run the project
 
