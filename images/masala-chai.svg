@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Masala Chai">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9892b"/><stop offset="1" stop-color="#7a4a10"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="70" fill="#ffffff" opacity=".10"/>
+  <circle cx="50" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="200" cy="248" rx="130" ry="16" fill="#000" opacity=".18"/>
+  <path d="M140 120 h120 v50 a60 50 0 0 1 -120 0 z" fill="#fff6e6"/><path d="M260 135 h20 a22 22 0 0 1 0 38 h-24" fill="none" stroke="#fff6e6" stroke-width="9"/><ellipse cx="200" cy="120" rx="60" ry="11" fill="#b5651d"/><ellipse cx="200" cy="120" rx="50" ry="7" fill="#d98e3f"/><ellipse cx="200" cy="230" rx="105" ry="12" fill="#fff6e6"/><g fill="#5a3a1a"><circle cx="110" cy="222" r="7"/><circle cx="296" cy="224" r="7"/></g><path d="M300 200 l14 -8 l8 14 l-14 8z" fill="#e8c27a"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7">
+    <path d="M178 98 q-12 -18 0 -34 q12 -16 0 -32"/><path d="M200 104 q-12 -18 0 -34 q12 -16 0 -32"/><path d="M222 98 q-12 -18 0 -34 q12 -16 0 -32"/></g>
+</svg>

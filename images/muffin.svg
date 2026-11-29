@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Blueberry Muffin">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f7fbf"/><stop offset="1" stop-color="#3e3e7a"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="70" fill="#ffffff" opacity=".10"/>
+  <circle cx="50" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="200" cy="248" rx="130" ry="16" fill="#000" opacity=".18"/>
+  <path d="M140 170 h120 l-14 70 h-92z" fill="#e9d2a6"/><g stroke="#c9a76a" stroke-width="3"><path d="M160 172 l8 66"/><path d="M185 172 l4 66"/><path d="M215 172 l-4 66"/><path d="M240 172 l-8 66"/></g><path d="M130 175 a70 60 0 0 1 140 0z" fill="#c98c4d"/><g fill="#3b3b8f"><circle cx="165" cy="140" r="9"/><circle cx="205" cy="125" r="9"/><circle cx="238" cy="148" r="9"/><circle cx="195" cy="158" r="8"/></g>
+</svg>

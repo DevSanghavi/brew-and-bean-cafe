@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Veg Grilled Sandwich">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7bb26f"/><stop offset="1" stop-color="#3c6b3a"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="70" fill="#ffffff" opacity=".10"/>
+  <circle cx="50" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="200" cy="248" rx="130" ry="16" fill="#000" opacity=".18"/>
+  <path d="M95 198 L205 133 L315 198 L205 263 Z" fill="#d9b26e" stroke="#b98a45" stroke-width="4"/><path d="M95 198 v22 L205 285 L315 220 v-22 L205 263Z" fill="#d9b26e" opacity=".85" stroke="#b98a45" stroke-width="4"/><path d="M95 178 L205 113 L315 178 L205 243 Z" fill="#e2503a"/><path d="M95 178 v22 L205 265 L315 200 v-22 L205 243Z" fill="#e2503a" opacity=".85"/><path d="M95 162 L205 97 L315 162 L205 227 Z" fill="#77c25a"/><path d="M95 162 v22 L205 249 L315 184 v-22 L205 227Z" fill="#77c25a" opacity=".85"/><path d="M95 146 L205 81 L315 146 L205 211 Z" fill="#f2f2f2"/><path d="M95 146 v22 L205 233 L315 168 v-22 L205 211Z" fill="#f2f2f2" opacity=".85"/><path d="M95 120 L205 55 L315 120 L205 185 Z" fill="#e8c789" stroke="#b98a45" stroke-width="4"/><path d="M95 120 v22 L205 207 L315 142 v-22 L205 185Z" fill="#e8c789" opacity=".85" stroke="#b98a45" stroke-width="4"/>
+</svg>

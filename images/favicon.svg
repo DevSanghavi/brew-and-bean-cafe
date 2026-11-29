@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brew and Bean logo">
+  <circle cx="32" cy="32" r="30" fill="#3b2417"/>
+  <path d="M18 28 h26 v10 a13 13 0 0 1 -26 0z" fill="#f6efe6"/>
+  <path d="M44 31 h4 a6 6 0 0 1 0 12 h-5" fill="none" stroke="#f6efe6" stroke-width="3"/>
+  <path d="M25 22 q-3 -4 0 -8 M32 22 q-3 -4 0 -8 M39 22 q-3 -4 0 -8" fill="none" stroke="#c68b59" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="31" cy="49" rx="12" ry="3" fill="#c68b59"/>
+</svg>

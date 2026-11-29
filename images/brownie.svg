@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Chocolate Brownie">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4b33"/><stop offset="1" stop-color="#3a1f13"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="70" fill="#ffffff" opacity=".10"/>
+  <circle cx="50" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="200" cy="248" rx="130" ry="16" fill="#000" opacity=".18"/>
+  <g><rect x="110" y="150" width="180" height="70" rx="8" fill="#3b1d10"/><rect x="120" y="120" width="160" height="70" rx="8" fill="#4e2814"/><path d="M120 128 q20 18 40 0 t40 0 t40 0 t40 0 v10 h-160z" fill="#2a130a"/><g fill="#8c5a3c"><circle cx="150" cy="158" r="5"/><circle cx="200" cy="170" r="5"/><circle cx="245" cy="156" r="5"/></g></g>
+</svg>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     FILE   : contact.html  (TABLE RESERVATION + CONTACT PAGE)
+     UNITS  : Markup = Unit 1 (forms of every kind, tables with colgroup, iframe,
+              details/summary, Bootstrap horizontal + inline forms).
+              Validation/logic: JS/app.js (Units 2 & 3 - RegExp, constraint
+              validation, DOM) and JS/jq.js (Unit 4 - blur/focus validation).
+              Saved bookings are stored as JSON (Unit 5) in the browser.
+     HOW THIS PAGE WORKS:
+       * "Reserve a table" form  -> app.js initContactPage(): validates, creates a
+         Reservation object, saves it as JSON, shows a confirmation + a table row.
+       * "Share feedback" form   -> has a FILE upload (multiple images).
+       * The map is an <iframe> that embeds OpenStreetMap (needs internet).
+     ============================================================================ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserve &amp; Contact | Brew &amp; Bean Café</title>
+  <meta name="description" content="Reserve a table at Brew & Bean Café in Pune, see event packages, and find us on the map.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="JS/jquery.js" defer></script>
+  <script src="JS/bootstrap.bundle.min.js" defer></script>
+  <script src="JS/data.js" defer></script>
+  <script src="JS/app.js" defer></script>
+  <script src="JS/jq.js" defer></script>
+</head>
+
+<body data-page="contact">
+
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top brew-navbar" id="mainNav" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="images/logo.svg" alt="Brew and Bean logo" width="36" height="36"> Brew &amp; Bean
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Reserve &amp; Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html?cart=open">Cart <span class="cart-badge" id="cartBadge">0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+
+    <section class="text-center py-3" aria-labelledby="contactTitle">
+      <h1 id="contactTitle">Reserve a Table</h1>
+      <p class="lead mb-0">Birthday, date or study group? Book your spot in under a minute.</p>
+    </section>
+
+    <div class="row g-4">
+
+      <!-- ====================================================================
+           UNIT 1 (1.8.5) : BOOTSTRAP HORIZONTAL FORM = label (col-sm-3) + input (col-sm-9)
+           UNIT 1 (1.6)   : form attributes -> action, method="post" (data hidden from the
+                            URL), target="_self", autocomplete="on", novalidate
+                            (novalidate = we show our own messages with JS instead of the
+                             browser's pop-ups).
+                            input types -> text, email, tel, date, number, radio, checkbox,
+                            submit, reset, button.   HTML5 validation attributes ->
+                            required, minlength, maxlength, min, max, pattern.
+           UNIT 3         : app.js reads these rules (constraint validation API).
+                            ".was-validated" turns on the green/red borders in style.css.
+           UNIT 4         : jq.js validates each field when you leave it (blur event); the
+                            red message under a field is the <div class="invalid-feedback">
+                            right after it (jQuery .next()).
+           A real website would send this to a server through "action". Here the form is
+           handled fully in JavaScript, so action="#".
+           ==================================================================== -->
+      <section class="col-lg-7" aria-labelledby="reserveTitle">
+        <h2 class="section-title" id="reserveTitle">Booking Form</h2>
+        <form id="reserveForm" class="form-panel needs-validation" action="#" method="post" target="_self" autocomplete="on" novalidate>
+
+          <div class="row mb-3">
+            <label for="rName" class="col-sm-3 col-form-label">Full name</label>
+            <div class="col-sm-9">
+              <input type="text" class="form-control" id="rName" name="name" autocomplete="name" required minlength="2" maxlength="50" placeholder="e.g. Asha Kulkarni">
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="rEmail" class="col-sm-3 col-form-label">Email</label>
+            <div class="col-sm-9">
+              <input type="email" class="form-control" id="rEmail" name="email" autocomplete="email" required placeholder="you@example.com">
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="rPhone" class="col-sm-3 col-form-label">Mobile</label>
+            <div class="col-sm-9">
+              <!-- pattern = HTML5 regular expression: 10 digits starting with 6-9 (Indian mobile) -->
+              <input type="tel" class="form-control" id="rPhone" name="phone" autocomplete="tel" required pattern="[6-9][0-9]{9}" inputmode="numeric" maxlength="10" title="10-digit mobile number starting with 6, 7, 8 or 9" placeholder="9876543210">
+              <div class="invalid-feedback">Enter a 10-digit mobile number.</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="rDate" class="col-sm-3 col-form-label">Date</label>
+            <div class="col-sm-9">
+              <!-- min / max are filled by app.js (today ... +60 days) -->
+              <input type="date" class="form-control" id="rDate" name="date" required>
+              <div class="invalid-feedback">Choose a date.</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="rTime" class="col-sm-3 col-form-label">Time</label>
+            <div class="col-sm-9">
+              <!-- The options are created by app.js -> buildTimeSlots() using a loop -->
+              <select class="form-select" id="rTime" name="time" required>
+                <option value="">Select a time</option>
+              </select>
+              <div class="invalid-feedback">Choose a time.</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label for="rGuests" class="col-sm-3 col-form-label">Guests</label>
+            <div class="col-sm-9">
+              <input type="number" class="form-control" id="rGuests" name="guests" min="1" max="12" value="2" required>
+              <div class="invalid-feedback">Between 1 and 12 guests.</div>
+            </div>
+          </div>
+
+          <fieldset class="row mb-3">
+            <legend class="col-form-label col-sm-3 pt-0">Seating</legend>
+            <div class="col-sm-9">
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="seating" id="seat1" value="Indoor" checked><label class="form-check-label" for="seat1">Indoor</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="seating" id="seat2" value="Outdoor"><label class="form-check-label" for="seat2">Outdoor</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="seating" id="seat3" value="Window"><label class="form-check-label" for="seat3">Window</label></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="row mb-3">
+            <legend class="col-form-label col-sm-3 pt-0">Extras</legend>
+            <div class="col-sm-9">
+              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="extras" id="ex1" value="Birthday cake"><label class="form-check-label" for="ex1">Birthday cake</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="extras" id="ex2" value="High chair"><label class="form-check-label" for="ex2">High chair</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="extras" id="ex3" value="Power socket"><label class="form-check-label" for="ex3">Power socket</label></div>
+            </div>
+          </fieldset>
+
+          <div class="row mb-3">
+            <label for="rNotes" class="col-sm-3 col-form-label">Notes</label>
+            <div class="col-sm-9">
+              <textarea class="form-control" id="rNotes" name="notes" rows="3" maxlength="200" placeholder="Allergies, occasion, anything else..."></textarea>
+              <!-- app.js updates this counter on every key press (input event) -->
+              <div class="char-counter mt-1" id="notesCounter">0 words · 200 characters left</div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-sm-9 offset-sm-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rTerms" name="terms" required>
+                <label class="form-check-label" for="rTerms">I agree to hold the table for 15 minutes only.</label>
+                <div class="invalid-feedback">You must agree before booking.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-9 offset-sm-3 d-flex flex-wrap gap-2">
+              <input type="submit" class="btn btn-brew" value="Reserve table">
+              <input type="reset" class="btn btn-brew-outline" value="Clear form">
+              <!-- type="button" does nothing by itself; app.js attaches a click handler -->
+              <input type="button" class="btn btn-outline-secondary" id="fillDemo" value="Fill sample data">
+            </div>
+          </div>
+        </form>
+
+        <!-- Confirmation box: filled by app.js after a valid booking (JSON text shown inside <pre>) -->
+        <div id="reserveResult" class="soft-card mt-4" style="display:none" aria-live="polite"></div>
+      </section>
+
+      <!-- ====================================================================
+           RIGHT COLUMN (col-lg-5)
+           UNIT 1 (1.5) : <iframe> embeds another web page (OpenStreetMap map).
+                          src = page address, title = for screen readers,
+                          width/height, loading="lazy", sandbox = security limits,
+                          allowfullscreen. (The old "frameborder" attribute is
+                          obsolete, so the border is removed with CSS: .map-frame)
+           UNIT 1 : <details>/<summary> FAQ - the browser opens/closes it by itself.
+           UNIT 4 : jq.js -> #expandAll / #collapseAll use attr("open") / removeAttr("open")
+           ==================================================================== -->
+      <div class="col-lg-5">
+        <aside aria-labelledby="findTitle">
+          <h2 class="section-title" id="findTitle">Find Us</h2>
+          <iframe class="map-frame mb-3"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=73.8840%2C18.5300%2C73.9040%2C18.5420&amp;layer=mapnik&amp;marker=18.5362%2C73.8940"
+                  title="Map showing Brew and Bean Café in Koregaon Park, Pune"
+                  width="600" height="280" loading="lazy" allowfullscreen
+                  sandbox="allow-scripts allow-same-origin"></iframe>
+          <address>
+            <strong>Brew &amp; Bean Café</strong><br>
+            12, Koregaon Park Road, Pune 411001<br>
+            Phone: <a href="tel:+919876543210">+91 98765 43210</a><br>
+            Email: <a href="mailto:hello@brewandbean.example">hello@brewandbean.example</a>
+          </address>
+        </aside>
+
+        <section aria-labelledby="faqTitle" class="mt-4">
+          <h2 class="section-title" id="faqTitle">Quick Answers</h2>
+          <div class="mb-2 d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-brew-outline" id="expandAll">Open all</button>
+            <button type="button" class="btn btn-sm btn-brew-outline" id="collapseAll">Close all</button>
+          </div>
+          <details class="faq"><summary>How long will you hold my table?</summary><p class="mb-0 mt-2">We hold every table for 15 minutes after the booking time.</p></details>
+          <details class="faq"><summary>Do you take large group bookings?</summary><p class="mb-0 mt-2">Yes! Use the packages table below, or book up to 12 guests online.</p></details>
+          <details class="faq"><summary>Is there parking?</summary><p class="mb-0 mt-2">Free two-wheeler parking outside, and paid car parking 100 m away.</p></details>
+        </section>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         UNIT 1 (1.4) : TABLE with <caption>, <colgroup> + <col> (styles a whole column),
+                        <thead>, <tbody>, <tfoot>, <th scope>, colspan and rowspan.
+         To change prices: edit the <td> values here.
+         ====================================================================== -->
+    <section class="mt-5" aria-labelledby="pkgTitle">
+      <h2 class="section-title" id="pkgTitle">Event Packages</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center brew-table">
+          <caption>Private-corner packages (per group, taxes extra)</caption>
+          <colgroup>
+            <col style="background-color: #f4e8d6">       <!-- 1st column (package name) -->
+            <col span="3">                                  <!-- columns 2, 3 and 4 -->
+          </colgroup>
+          <thead>
+            <tr><th scope="col">Package</th><th scope="col">Guests</th><th scope="col">Includes</th><th scope="col">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Mini Meet</th><td>up to 6</td><td>2 hours, snacks platter</td><td>₹1,999</td></tr>
+            <tr><th scope="row">Birthday Bash</th><td>up to 12</td><td>3 hours, cake table, decor</td><td>₹3,999</td></tr>
+            <tr><th scope="row">Study Group</th><td>up to 8</td><td rowspan="2" class="text-muted">Free Wi-Fi and<br>power sockets<br>(rowspan example)</td><td>₹999</td></tr>
+            <tr><th scope="row">Book Club</th><td>up to 10</td><td>₹1,499</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4">Call +91 98765 43210 for custom packages.</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <div class="row g-4 mt-4">
+
+      <!-- ====================================================================
+           UNIT 1 (1.6.3) : FILE UPLOAD  <input type="file" multiple accept="image/*">
+                            + enctype="multipart/form-data" (needed to send files)
+           UNIT 3 : the "change" event of the file input -> app.js lists the chosen files
+                    (checks type & size with a RegExp), and on submit the form is
+                    REPLACED with a thank-you message using replaceChild().
+           ==================================================================== -->
+      <section class="col-lg-6" aria-labelledby="feedbackTitle">
+        <h2 class="section-title" id="feedbackTitle">Share Feedback</h2>
+        <form id="feedbackForm" class="form-panel needs-validation" action="#" method="post" enctype="multipart/form-data" target="_self" autocomplete="off" novalidate>
+          <div class="mb-3">
+            <label for="fName" class="form-label">Your name</label>
+            <input type="text" class="form-control" id="fName" name="name" required minlength="2" maxlength="50">
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <fieldset class="mb-3">
+            <legend class="form-label fs-6">Rating</legend>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="rating" id="rate5" value="5" required><label class="form-check-label" for="rate5">5 ★</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="rating" id="rate4" value="4"><label class="form-check-label" for="rate4">4 ★</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="rating" id="rate3" value="3"><label class="form-check-label" for="rate3">3 ★</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="rating" id="rate2" value="2"><label class="form-check-label" for="rate2">2 ★</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="rating" id="rate1" value="1"><label class="form-check-label" for="rate1">1 ★</label></div>
+          </fieldset>
+          <div class="mb-3">
+            <label for="fComment" class="form-label">Comment</label>
+            <textarea class="form-control" id="fComment" name="comment" rows="3" required minlength="10" maxlength="300"></textarea>
+            <div class="invalid-feedback">Write at least 10 characters.</div>
+          </div>
+          <div class="mb-3">
+            <label for="fPhotos" class="form-label">Photos (optional, up to 3 images, 2 MB each)</label>
+            <input type="file" class="form-control" id="fPhotos" name="photos" accept="image/*" multiple>
+            <div class="invalid-feedback">Please choose up to 3 image files below 2 MB.</div>
+            <ul class="small mt-2 mb-0" id="fileList"></ul>
+          </div>
+          <input type="submit" class="btn btn-brew" value="Send feedback">
+        </form>
+      </section>
+
+      <!-- Saved reservations table (Unit 5: loaded from the JSON saved in the browser).
+           Rows are created by app.js -> addReservationRow(). Delete button uses event delegation. -->
+      <section class="col-lg-6" aria-labelledby="myBookingsTitle">
+        <h2 class="section-title" id="myBookingsTitle">My Reservations</h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle brew-table">
+            <caption>Bookings saved in this browser</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">When</th><th scope="col">Guests</th><th scope="col"><span class="visually-hidden">Cancel</span></th></tr></thead>
+            <tbody id="reservationBody"></tbody>
+          </table>
+        </div>
+        <p id="noReservations" class="text-muted">No reservations yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h3>Brew &amp; Bean</h3>
+          <address class="mb-0">12, Koregaon Park Road<br>Pune, Maharashtra 411001<br><a href="tel:+919876543210">+91 98765 43210</a></address>
+        </div>
+        <div class="col-md-6">
+          <h3>Get weekly offers</h3>
+          <form id="newsletterForm" class="row row-cols-sm-auto g-2 align-items-start" action="#" method="post" novalidate>
+            <div class="col-12"><label class="visually-hidden" for="newsEmail">Email address</label><input type="email" class="form-control" id="newsEmail" name="email" placeholder="you@example.com" required></div>
+            <div class="col-12"><button type="submit" class="btn btn-brew">Subscribe</button></div>
+          </form>
+          <p id="newsMsg" class="mt-2 mb-0" style="display:none" aria-live="polite"></p>
+          <p class="mt-3 mb-0"><a href="index.html">Home</a> · <a href="menu.html">Menu</a></p>
+        </div>
+        <div class="col-md-3">
+          <h3>Follow us</h3>
+          <p class="mb-1">@brewandbean.pune</p>
+          <button type="button" class="btn btn-sm btn-outline-light" id="debugBtn">Show layout outlines</button>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4">
+      <p class="footer-small mb-0 text-center">&copy; <span id="year">2026</span> Brew &amp; Bean Café - a college project (static website) · Clicks on this page: <strong id="clickCount">0</strong> · Screen size: <strong id="screenSize">-</strong></p>
+    </div>
+  </footer>
+
+  <button type="button" class="btn btn-brew" id="backToTop" aria-label="Back to top">↑</button>
+</body>
+</html>

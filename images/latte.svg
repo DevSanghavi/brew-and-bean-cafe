@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Cafe Latte">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b07d52"/><stop offset="1" stop-color="#6b4429"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="70" fill="#ffffff" opacity=".10"/>
+  <circle cx="50" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="200" cy="248" rx="130" ry="16" fill="#000" opacity=".18"/>
+  <path d="M140.0 70 h120 l-10 170 h-100 z" fill="#ffffff" opacity=".35"/><rect x="144.0" y="78.0" width="112" height="41.5" fill="#f4e6d2" opacity=".95"/><rect x="144.0" y="118.5" width="112" height="41.5" fill="#d9b48a" opacity=".95"/><rect x="144.0" y="159.0" width="112" height="41.5" fill="#8b5a3a" opacity=".95"/><rect x="144.0" y="199.5" width="112" height="41.5" fill="#3b2012" opacity=".95"/><path d="M140.0 70 h120 l-10 170 h-100 z" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/><rect x="144" y="64" width="112" height="10" rx="5" fill="#fff3e0"/>
+</svg>

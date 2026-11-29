@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Cosy cafe counter with a barista machine">
+  <rect width="600" height="450" fill="#f1e4d3"/><rect y="320" width="600" height="130" fill="#6f4e37"/>
+  <rect x="40" y="60" width="140" height="170" rx="8" fill="#d9c3a5"/><rect x="52" y="72" width="116" height="146" fill="#bfe0d6"/><path d="M110 72 v146 M52 145 h116" stroke="#f1e4d3" stroke-width="6"/>
+  <rect x="250" y="130" width="270" height="190" rx="14" fill="#3b2417"/><rect x="270" y="150" width="230" height="40" rx="8" fill="#6f4e37"/>
+  <circle cx="320" cy="250" r="26" fill="#c68b59"/><circle cx="320" cy="250" r="12" fill="#3b2417"/><rect x="380" y="225" width="90" height="12" rx="6" fill="#c68b59"/><rect x="395" y="237" width="60" height="70" rx="6" fill="#2a1810"/>
+  <rect x="405" y="290" width="40" height="30" rx="4" fill="#fdf8f1"/>
+  <g fill="#2f6f5e"><rect x="540" y="250" width="30" height="70" rx="6" fill="#c68b59"/><path d="M555 250 q-30 -40 -4 -70 q8 38 4 70 M555 250 q30 -40 4 -70 q-8 38 -4 70" /></g>
+  <path d="M215 0 v40" stroke="#3b2417" stroke-width="4"/><path d="M190 40 h50 l-10 34 h-30z" fill="#ffd27a"/>
+</svg>

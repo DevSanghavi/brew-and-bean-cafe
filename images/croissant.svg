@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Butter Croissant">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a65f"/><stop offset="1" stop-color="#a86a2a"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <circle cx="340" cy="50" r="70" fill="#ffffff" opacity=".10"/>
+  <circle cx="50" cy="270" r="90" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="200" cy="248" rx="130" ry="16" fill="#000" opacity=".18"/>
+  <g fill="#d98a2b" stroke="#a45a12" stroke-width="3"><ellipse cx="200" cy="170" rx="46" ry="48"/><ellipse cx="148" cy="182" rx="34" ry="36" transform="rotate(-25 148 182)"/><ellipse cx="252" cy="182" rx="34" ry="36" transform="rotate(25 252 182)"/><ellipse cx="108" cy="205" rx="24" ry="24" transform="rotate(-40 108 205)"/><ellipse cx="292" cy="205" rx="24" ry="24" transform="rotate(40 292 205)"/></g><g fill="none" stroke="#f3c47c" stroke-width="4" stroke-linecap="round"><path d="M178 140 q22 12 44 0"/><path d="M130 165 q16 14 36 8"/><path d="M270 165 q-16 14 -36 8"/></g>
+</svg>

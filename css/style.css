@@ -1,0 +1,212 @@
+/* ============================================================================
+   FILE   : css/style.css
+   PURPOSE: The look & feel (theme) of the Brew & Bean Café website.
+            It sits ON TOP of Bootstrap (css/bootstrap.min.css), so it only
+            holds our custom colours, spacing and small effects.
+   UNITS  : Unit 1 (Bootstrap customisation, form-validation pseudo-classes
+            :valid / :invalid from Unit 3) and the classes that jQuery (Unit 4)
+            switches on and off with addClass / removeClass / toggleClass.
+
+   HOW TO RE-THEME THE WHOLE SITE QUICKLY:
+     Change the colour values inside ":root" (Block 1). Every page updates.
+   ============================================================================ */
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 1 : THEME COLOURS & FONTS  (CSS variables)
+   Change a value here -> every button, heading, badge and background that
+   uses the variable changes on all 3 pages.
+   --------------------------------------------------------------------------- */
+:root {
+  --bb-espresso: #3b2417;   /* darkest brown : navbar, footer, headings      */
+  --bb-roast:    #6f4e37;   /* medium brown  : links, secondary text         */
+  --bb-caramel:  #c68b59;   /* accent        : buttons, highlights           */
+  --bb-cream:    #f6efe6;   /* page background                               */
+  --bb-milk:     #fffaf3;   /* card background                               */
+  --bb-sage:     #2f6f5e;   /* green accent  : veg badge, success messages   */
+  --bb-berry:    #b3412f;   /* red accent    : errors, non-veg badge         */
+
+  /* Fonts use only system fonts, so the site works offline. */
+  --bb-font-body:    "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bb-font-heading: Georgia, "Times New Roman", serif;
+
+  /* Overrides Bootstrap's own variables so Bootstrap parts match our theme. */
+  --bs-body-font-family: var(--bb-font-body);
+  --bs-body-bg: var(--bb-cream);
+  --bs-body-color: #3a2c24;
+  --bs-link-color: var(--bb-roast);
+  --bs-link-hover-color: var(--bb-espresso);
+}
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 2 : BASE PAGE STYLES
+   Body padding-top leaves room for the fixed (always visible) navbar.
+   If you change the navbar height, change padding-top too.
+   --------------------------------------------------------------------------- */
+html { scroll-behavior: smooth; }
+body { padding-top: 70px; background: var(--bb-cream); }
+
+h1, h2, h3, h4, .navbar-brand { font-family: var(--bb-font-heading); color: var(--bb-espresso); }
+
+/* The small coloured line under every section heading (<h2 class="section-title">) */
+.section-title { position: relative; padding-bottom: .6rem; margin-bottom: 1.5rem; }
+.section-title::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 60px; height: 4px; border-radius: 2px; background: var(--bb-caramel);
+}
+.section-title.text-center::after { left: 50%; transform: translateX(-50%); }
+
+section { scroll-margin-top: 80px; }              /* anchor links stop below the navbar */
+mark { background: #ffe2a8; padding: 0 .25em; border-radius: 3px; }   /* HTML5 <mark> */
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 3 : NAVBAR  (<nav id="mainNav">)
+   ".scrolled" is added/removed by jq.js when the page is scrolled > 40px.
+   --------------------------------------------------------------------------- */
+.brew-navbar { background: var(--bb-espresso); transition: padding .3s, box-shadow .3s; padding: .7rem 0; }
+.brew-navbar.scrolled { padding: .3rem 0; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+.brew-navbar .navbar-brand { color: #fff; font-weight: 700; letter-spacing: .3px; }
+.brew-navbar .nav-link { color: #e8d9c8; font-weight: 500; }
+.brew-navbar .nav-link:hover, .brew-navbar .nav-link.active { color: #fff; }
+.brew-navbar .nav-link.active { border-bottom: 2px solid var(--bb-caramel); }
+.brew-navbar .navbar-toggler { border-color: rgba(255, 255, 255, .5); }
+.brew-navbar .navbar-toggler-icon { filter: invert(1); }
+
+/* Number bubble on the "Cart" link. Number comes from app.js (updateCartBadge). */
+.cart-badge { background: var(--bb-caramel); color: var(--bb-espresso); border-radius: 50rem; font-size: .75rem; padding: .25em .6em; }
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 4 : BUTTONS
+   .btn-brew = main caramel button, .btn-brew-outline = outline version.
+   --------------------------------------------------------------------------- */
+.btn-brew { background: var(--bb-caramel); border-color: var(--bb-caramel); color: var(--bb-espresso); font-weight: 600; }
+.btn-brew:hover, .btn-brew:focus { background: var(--bb-espresso); border-color: var(--bb-espresso); color: #fff; }
+.btn-brew-outline { border: 2px solid var(--bb-roast); color: var(--bb-roast); background: transparent; font-weight: 600; }
+.btn-brew-outline:hover, .btn-brew-outline.active { background: var(--bb-roast); color: #fff; border-color: var(--bb-roast); }
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 5 : HERO CAROUSEL  (home page slideshow)
+   Height of the slides: change "height: 480px". Text position: .carousel-caption.
+   --------------------------------------------------------------------------- */
+.hero .carousel-item img { height: 480px; object-fit: cover; }
+.hero .carousel-caption {
+  text-align: left; left: 8%; right: auto; bottom: 22%; max-width: 480px;
+  background: rgba(30, 16, 8, .55); padding: 1.2rem 1.5rem; border-radius: 12px; backdrop-filter: blur(2px);
+}
+.hero .carousel-caption h2 { color: #fff; font-size: 2rem; }
+@media (max-width: 767.98px) { .hero .carousel-item img { height: 340px; } }   /* smaller slides on phones */
+
+.status-pill { display: inline-block; padding: .3rem .9rem; border-radius: 50rem; font-size: .85rem; font-weight: 600; }
+.status-pill.open   { background: #dff3e8; color: var(--bb-sage); }     /* "Open now"  */
+.status-pill.closed { background: #f8dcd7; color: var(--bb-berry); }    /* "Closed"    */
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 6 : GENERIC CARDS / FEATURE BOXES / FIGURES
+   --------------------------------------------------------------------------- */
+.feature-box, .soft-card {
+  background: var(--bb-milk); border-radius: 14px; padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(59, 36, 23, .08); height: 100%;
+}
+.feature-box .icon { font-size: 2.2rem; }                 /* the big emoji on top of each box */
+figure figcaption { font-size: .85rem; color: var(--bb-roast); font-style: italic; margin-top: .4rem; }
+.about-figure img { border-radius: 14px; box-shadow: 0 6px 18px rgba(59, 36, 23, .18); }
+
+.stats-band { background: var(--bb-espresso); color: #fff; padding: 2.5rem 0; }
+.stats-band .counter { font-family: var(--bb-font-heading); font-size: 2.4rem; color: var(--bb-caramel); display: block; }
+
+.testimonial { background: var(--bb-milk); border-left: 5px solid var(--bb-caramel); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.testimonial.highlight { background: #fff1d9; transform: translateX(6px); }   /* added by jq.js on click */
+.testimonial.hovering  { box-shadow: 0 6px 16px rgba(59, 36, 23, .18); }      /* added by jq.js on hover */
+.testimonial blockquote { margin: 0 0 .4rem; }
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 7 : MENU PAGE  (cards created by app.js -> buildMenuCard())
+   ".liked"    -> added by jq.js when the picture is double-clicked
+   ".expanded" -> added by app.js when a card is clicked (shows extra details)
+   --------------------------------------------------------------------------- */
+.menu-item { background: var(--bb-milk); border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(59, 36, 23, .1); transition: transform .2s, box-shadow .2s; cursor: pointer; position: relative; }
+.menu-item:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(59, 36, 23, .18); }
+.menu-item .item-img { height: 190px; object-fit: cover; }
+.menu-item .price { font-weight: 700; color: var(--bb-espresso); font-size: 1.1rem; }
+.menu-item .item-caption { padding: 0 1rem; margin: .3rem 0 0; }
+.menu-item .item-details { display: none; font-size: .85rem; background: #f4e8d6; border-radius: 8px; padding: .5rem .7rem; margin-top: .6rem; }
+.menu-item.expanded .item-details { display: block; }                      /* toggled by app.js */
+.menu-item.liked::after { content: "\2764"; position: absolute; top: 10px; right: 12px; color: #e0405a; font-size: 1.6rem; text-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+.ribbon { position: absolute; top: 10px; left: 0; background: var(--bb-berry); color: #fff; font-size: .75rem; font-weight: 700; padding: .2rem .8rem .2rem .6rem; border-radius: 0 50rem 50rem 0; z-index: 2; }  /* "Bestseller" label added by jq.js */
+
+/* Small green/red square: veg / non-veg (Indian food-label convention) */
+.diet-dot { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--bb-sage); position: relative; vertical-align: middle; margin-right: .3rem; }
+.diet-dot::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--bb-sage); }
+.diet-dot.nonveg { border-color: var(--bb-berry); }
+.diet-dot.nonveg::after { background: var(--bb-berry); }
+
+.filter-btn { margin: 0 .3rem .5rem 0; }                                   /* category chips */
+
+/* Floating label that follows the mouse over a menu picture (jq.js uses event.pageX / pageY) */
+.cursor-tip { position: absolute; z-index: 2000; background: var(--bb-espresso); color: #fff; padding: .25rem .6rem; border-radius: 6px; font-size: .8rem; pointer-events: none; display: none; }
+
+.order-aside { position: sticky; top: 90px; }                              /* order summary box stays visible while scrolling */
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 8 : TABLES  (opening hours, cart, packages, reservations)
+   --------------------------------------------------------------------------- */
+.table caption { caption-side: top; font-weight: 700; color: var(--bb-espresso); font-family: var(--bb-font-heading); }
+.brew-table thead th { background: var(--bb-espresso); color: #fff; border-color: var(--bb-espresso); }
+.brew-table tfoot td, .brew-table tfoot th { background: #f4e8d6; font-weight: 700; }
+.brew-table tr.today { background: #fff1d9; font-weight: 700; }            /* today's row in Opening Hours (set by app.js) */
+.qty-btn { width: 30px; height: 30px; padding: 0; line-height: 1; }        /* + and - buttons in the cart */
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 9 : FORMS
+   Bootstrap's ".was-validated" is added to a form by app.js after the first
+   submit attempt. Then :valid / :invalid (HTML5 constraint validation, Unit 3)
+   colour the fields. ".is-valid / .is-invalid" are added by jq.js on blur.
+   --------------------------------------------------------------------------- */
+.form-control:focus, .form-select:focus, .form-check-input:focus { border-color: var(--bb-caramel); box-shadow: 0 0 0 .2rem rgba(198, 139, 89, .3); }
+.form-check-input:checked { background-color: var(--bb-roast); border-color: var(--bb-roast); }
+.was-validated .form-control:invalid, .was-validated .form-select:invalid { border-color: var(--bb-berry); }
+.was-validated .form-control:valid,   .was-validated .form-select:valid   { border-color: var(--bb-sage); }
+.field-focus label { color: var(--bb-roast); font-weight: 600; }           /* label darkens while typing (jq.js focus/blur) */
+.form-panel { background: var(--bb-milk); border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 14px rgba(59, 36, 23, .08); }
+.char-counter { font-size: .8rem; color: var(--bb-roast); }
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 10 : DETAILS / FAQ, IFRAME MAP, ASIDE BOXES
+   --------------------------------------------------------------------------- */
+details.faq { background: var(--bb-milk); border-radius: 10px; padding: .7rem 1rem; margin-bottom: .6rem; box-shadow: 0 2px 8px rgba(59, 36, 23, .08); }
+details.faq summary { cursor: pointer; font-weight: 600; color: var(--bb-espresso); }
+.map-frame { width: 100%; height: 280px; border: 0; border-radius: 12px; box-shadow: 0 4px 14px rgba(59, 36, 23, .18); }   /* <iframe> map */
+aside.note-box { background: #fff1d9; border-left: 5px solid var(--bb-caramel); border-radius: 10px; padding: 1rem 1.2rem; }
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 11 : TOAST MESSAGE, BACK-TO-TOP BUTTON, FOOTER
+   --------------------------------------------------------------------------- */
+.brew-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--bb-espresso); color: #fff; padding: .7rem 1.4rem; border-radius: 50rem; z-index: 3000; display: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+#backToTop { position: fixed; right: 20px; bottom: 20px; z-index: 1500; display: none; border-radius: 50%; width: 46px; height: 46px; }
+.site-footer { background: var(--bb-espresso); color: #e8d9c8; padding: 3rem 0 1.5rem; margin-top: 4rem; }
+.site-footer h3 { color: #fff; font-size: 1.15rem; }
+.site-footer a { color: #f0cfa6; }
+.site-footer .footer-small { font-size: .8rem; opacity: .8; }
+
+/* Dev helper: jq.js toggles this class on EVERY element with $("*") */
+.debug-outline { outline: 1px dashed rgba(220, 20, 60, .8) !important; }
+
+
+/* ---------------------------------------------------------------------------
+   BLOCK 12 : SMALL ENTRANCE ANIMATION  (used on cards in app.js)
+   --------------------------------------------------------------------------- */
+@keyframes bb-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: bb-fade-up .5s ease both; }
+
+/* Print: when the visitor prints the menu, hide the navigation and buttons. */
+@media print { .brew-navbar, .site-footer, #backToTop, .btn, form { display: none !important; } body { padding-top: 0; } }
